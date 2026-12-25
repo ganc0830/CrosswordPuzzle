@@ -1,14 +1,16 @@
 # 纵横词格 · Crossword Puzzle
 
-看中文线索填英文单词。先解出最有把握的一条，再用交点推断另一条。Windows x64 离线游戏，5 档难度、30 个主题、240 个不同单词。
+读英文线索，填英文单词。先解出最有把握的一条，再用交点推断另一条。Windows x64 离线游戏，5 档难度、30 个主题、240 个不同单词。
 
-[下载 Windows 版](https://github.com/ganc0830/CrosswordPuzzle/releases/download/v1.0.0/CrosswordPuzzle-1.0.0-Windows-x64.zip) · [版本与校验文件](https://github.com/ganc0830/CrosswordPuzzle/releases/tag/v1.0.0)
+[下载 Windows 版](https://github.com/ganc0830/CrosswordPuzzle/releases/download/v1.0.1/CrosswordPuzzle-1.0.1-Windows-x64.zip) · [版本与校验文件](https://github.com/ganc0830/CrosswordPuzzle/releases/tag/v1.0.1)
+
+1.0.1 的全部线索、通关回顾和错词默写都使用英文。菜单和操作说明保留中文。已有进度可以继续使用。
 
 ## 从早餐时间开始
 
 **1　选一条会做的线索。** 点击右侧线索或方格，深蓝格是输入位置，浅蓝格是当前单词。在键盘上输入英文字母。每关有八条线索，右侧的数字表示词长。
 
-![初学者早餐时间开局，纵向第一条线索为奶牛产出的白色饮品](images/01-start.png)
+![初学者早餐时间开局，第一条纵向线索为 A white drink from a cow](images/01-start.png)
 
 **2　利用交点。** 纵向填出的 MILK 给横向甜点留下了 K。重复点击交点或按空格换向，横竖共用同一格。
 
@@ -18,15 +20,15 @@
 
 ![交点被写成 X，检查后标红，两个相关单词进入错词本](images/03-check.png)
 
-**4　回顾整张字格。** 八个词全部拼对即通关。点击线索可回看答案和中文释义，重练会保留通关记录及最少提示次数。
+**4　回顾整张字格。** 八个词全部拼对即通关。点击线索可回看答案和英文释义，重练会保留通关记录及最少提示次数。
 
-![八条线索全部打勾，选中 APPLE 复习英文与中文线索](images/04-finish.png)
+![八条线索全部打勾，选中 APPLE 复习英文单词和英文线索](images/04-finish.png)
 
 **5　遮住答案再默写。** 错词本收录检查时出错的相关单词和使用过提示的单词。输入完整单词按回车，拼对才会移出。查看答案不会直接算作拼对。
 
 ![错词本独立默写界面，遮住棋盘，仅显示释义与字母空位](images/06-recall.png)
 
-**6　直接挑战长词。** 顶部切换难度，无需解锁。托福档的海洋研究关里，试着用已填字母推断“浮游生物”。
+**6　直接挑战长词。** 顶部切换难度，无需解锁。托福档的海洋研究关里，试着用已填字母推断“Organisms that drift in water”对应的单词。
 
 ![托福海洋研究关，长词和交叉字母构成更密集的纵横字格](images/05-ocean.png)
 

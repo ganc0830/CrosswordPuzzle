@@ -12,6 +12,9 @@ static class SelfTests
         var boards=Puzzle.All;
         var words=boards.SelectMany(p=>p.Words).ToArray();
         Assert(boards.Length==30 && boards.All(p=>p.Words.Count==8) && words.Select(w=>w.Answer).Distinct().Count()==240,"count");
+        Assert(words.All(w=>w.Clue.Length>0 && w.Clue.All(c=>c is >= ' ' and <= '~') &&
+            !w.Clue.Contains(w.Answer,StringComparison.OrdinalIgnoreCase)) &&
+            words.Select(w=>w.Clue).Distinct().Count()==240,"English clues");
         int intersections=0,cells=0;
         var book=new Notebook();
         foreach(var p in boards)
@@ -75,7 +78,7 @@ static class SelfTests
             foreach(var f in Directory.GetFiles(Path.GetDirectoryName(path)!,"test.json.backup-*"))File.Delete(f);
             Directory.Delete(Path.GetDirectoryName(path)!);
         }
-        return $"PASS 30 boards, 240 unique words, {cells} cells, {intersections} intersections. Bounds, connectivity, no stray adjacency, typing, navigation, direction, correction, erase, hints, completion, best, review, save/reload, recovery.";
+        return $"PASS 30 boards, 240 unique words with English clues, {cells} cells, {intersections} intersections. Bounds, connectivity, no stray adjacency, typing, navigation, direction, correction, erase, hints, completion, best, review, save/reload, recovery.";
     }
 }
 

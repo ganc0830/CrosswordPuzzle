@@ -85,18 +85,18 @@ public partial class MainWindow : Window
         foreach(var word in p.Words)
         {
             var b=Chip("",()=>{game.Select(word);Refresh();});
-            b.Margin=new Thickness(0,1,0,1);b.Padding=new Thickness(8,4,8,4);
+            b.Margin=new Thickness(0,1,0,1);b.Padding=new Thickness(8,2,8,2);
             b.Background=Brushes.Transparent;b.BorderThickness=new Thickness(0);
             var line=new Grid();
             line.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(42)});
             line.ColumnDefinitions.Add(new ColumnDefinition());
             line.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(29)});
             var label=new TextBlock{Text=word.Label,FontSize=15,FontWeight=FontWeights.SemiBold,VerticalAlignment=VerticalAlignment.Center};
-            var clue=new TextBlock{Text=word.Clue,VerticalAlignment=VerticalAlignment.Center,FontSize=14};
+            var clue=new TextBlock{Text=word.Clue,FontFamily=new FontFamily("Segoe UI"),TextWrapping=TextWrapping.Wrap,VerticalAlignment=VerticalAlignment.Center,FontSize=14};
             var end=new TextBlock{FontSize=13,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Center};
             Grid.SetColumn(clue,1);Grid.SetColumn(end,2);line.Children.Add(label);line.Children.Add(clue);line.Children.Add(end);
             b.Content=line;
-            b.SizeChanged+=(_,_)=>line.Width=Math.Max(30,b.ActualWidth-20);
+            b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
             AutomationProperties.SetName(b,word.Label+" "+word.Clue);
             rows.Add((b,label,end));Clues.Children.Add(b);
         }

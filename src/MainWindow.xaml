@@ -37,7 +37,7 @@
      <Grid>
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <Border Background="#ebf4ff" CornerRadius="14" Padding="16,13">
-       <StackPanel><TextBlock x:Name="Badge" FontWeight="SemiBold" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="Prompt" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,4"/><TextBlock x:Name="Preview" FontFamily="Consolas,Microsoft YaHei" FontSize="17" Foreground="#0066cc"/></StackPanel>
+       <StackPanel><TextBlock x:Name="Badge" FontWeight="SemiBold" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="Prompt" FontFamily="Segoe UI,Microsoft YaHei" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,4"/><TextBlock x:Name="Preview" FontFamily="Consolas,Microsoft YaHei" FontSize="17" Foreground="#0066cc"/></StackPanel>
       </Border>
       <Grid Grid.Row="1" Margin="3,14,4,8"><TextBlock Text="全部线索" FontWeight="SemiBold" FontSize="16"/><TextBlock Text="→ 横向     ↓ 纵向" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Caption}"/></Grid>
       <ScrollViewer x:Name="Scroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Clues"/></ScrollViewer>
@@ -55,7 +55,7 @@
      <Grid><TextBlock Text="错词本" FontWeight="Bold" FontSize="24"/><Button Content="返回字格" HorizontalAlignment="Right" Click="ReviewClose"/></Grid>
      <TextBlock Text="检查时拼错的词、使用提示的词会自动收录。独立拼对后移出。" Margin="0,10,0,20" Style="{StaticResource Caption}"/>
      <Border CornerRadius="14" Background="#ebf4ff" Padding="18">
-      <StackPanel><TextBlock x:Name="ReviewMeta" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="ReviewClue" FontSize="19" FontWeight="SemiBold" Margin="0,9,0,10"/>
+      <StackPanel><TextBlock x:Name="ReviewMeta" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="ReviewClue" FontFamily="Segoe UI,Microsoft YaHei" FontSize="19" FontWeight="SemiBold" Margin="0,9,0,10"/>
        <TextBlock x:Name="ReviewInput" FontFamily="Consolas,Microsoft YaHei" FontSize="21" Foreground="#0066cc"/>
       </StackPanel>
      </Border>
