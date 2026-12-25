@@ -12,11 +12,27 @@
     </StackPanel>
     <Border HorizontalAlignment="Center" CornerRadius="14" Background="#e8e8ed" Padding="3"><UniformGrid x:Name="Levels" Rows="1"/></Border>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-     <TextBlock x:Name="Total" FontSize="12" VerticalAlignment="Center" Foreground="#6e6e73" Margin="0,0,10,0"/>
+     <TextBlock x:Name="Total" FontSize="11.5" VerticalAlignment="Center" Foreground="#6e6e73" Margin="0,0,10,0"/>
      <Button x:Name="ReviewButton" Background="White" Foreground="#0066cc" Padding="10,4" Click="ReviewOpen"/>
     </StackPanel>
    </Grid>
-   <UniformGrid Rows="1" x:Name="Chapters" Grid.Row="1" Margin="-3,14,-3,14"/>
+   <Grid Grid.Row="1" Margin="0,14">
+    <StackPanel Orientation="Horizontal">
+     <Button x:Name="Previous" Content="上一关" Click="Prev" Padding="15,5" Background="White"/>
+     <TextBlock x:Name="Where" VerticalAlignment="Center" FontWeight="SemiBold" Margin="14,0" MinWidth="91" TextAlignment="Center"/>
+     <Button x:Name="Following" Content="下一关" Click="NextBoard" Padding="15,5" Background="White"/>
+     <Button Content="下个未通关" Click="Unfinished" Padding="13,5" Margin="10,0,0,0" Background="White"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Content="字母练习" MinHeight="42" Click="Letters" Background="White" Padding="14,5" Margin="0,0,18,0"/>
+     <Grid Height="42"><TextBox x:Name="Query" Width="192" MaxLength="64" Background="White" ToolTip="输入 1 到 5000 的关号，或输入英文查找所在关卡"/>
+      <TextBlock Margin="13,0,0,0" FontSize="13" VerticalAlignment="Center" Foreground="#6e6e73" IsHitTestVisible="False" Text="关号 1–5000 或英文单词">
+       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Query}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+      </TextBlock>
+     </Grid>
+     <Button Margin="8,0,0,0" Content="前往" Click="Find" Foreground="#0066cc" Background="White"/>
+    </StackPanel>
+   </Grid>
    <Grid Grid.Row="2">
     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width=".73*" MinWidth="356" MaxWidth="500"/></Grid.ColumnDefinitions>
     <Border Style="{StaticResource Card}" Padding="21,18,21,16">
@@ -26,10 +42,17 @@
        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock x:Name="Counter" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="14"/><UniformGrid x:Name="Meter" Rows="1" Margin="0,9,0,0"/></StackPanel>
       </Grid>
       <Border Grid.Row="1" Background="#f5f5f7" CornerRadius="15" Padding="14" Margin="0,14">
-       <Viewbox Stretch="Uniform"><Canvas x:Name="BoardView"/></Viewbox>
+       <Grid x:Name="Viewport" SizeChanged="Fit">
+        <ScrollViewer x:Name="Pan" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+         <Viewbox x:Name="BoardScale" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas x:Name="BoardView"/></Viewbox>
+        </ScrollViewer>
+       </Grid>
       </Border>
-      <Grid Grid.Row="2"><StackPanel VerticalAlignment="Center"><TextBlock x:Name="Message" FontSize="13" FontWeight="SemiBold" Foreground="#0066cc"/><TextBlock x:Name="SaveInfo" Margin="0,4,0,0" Style="{StaticResource Caption}"/></StackPanel>
-       <Button x:Name="Reset" HorizontalAlignment="Right" Content="重练本关" Click="Restart"/>
+      <Grid Grid.Row="2"><StackPanel VerticalAlignment="Center" Margin="0,0,184,0"><TextBlock x:Name="Message" FontSize="13" FontWeight="SemiBold" Foreground="#0066cc"/><TextBlock x:Name="SaveInfo" Margin="0,4,0,0" Style="{StaticResource Caption}"/></StackPanel>
+       <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button x:Name="Zoom" Margin="0,0,6,0" Padding="12,5" Content="看全图" Click="ToggleZoom"/>
+        <Button x:Name="Reset" Padding="13,5" Content="重练本关" Click="Restart"/>
+       </StackPanel>
       </Grid>
      </Grid>
     </Border>
@@ -37,7 +60,7 @@
      <Grid>
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <Border Background="#ebf4ff" CornerRadius="14" Padding="16,13">
-       <StackPanel><TextBlock x:Name="Badge" FontWeight="SemiBold" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="Prompt" FontFamily="Segoe UI,Microsoft YaHei" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,4"/><TextBlock x:Name="Preview" FontFamily="Consolas,Microsoft YaHei" FontSize="17" Foreground="#0066cc"/></StackPanel>
+       <StackPanel><TextBlock x:Name="Badge" FontWeight="SemiBold" FontSize="13" Foreground="#0066cc"/><ScrollViewer x:Name="PromptScroll" MaxHeight="96" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="Prompt" FontFamily="Segoe UI,Microsoft YaHei" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,4"/></ScrollViewer><ScrollViewer x:Name="PreviewScroll" MaxHeight="75" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="Preview" FontFamily="Consolas,Microsoft YaHei" FontSize="17" Foreground="#0066cc"/></ScrollViewer></StackPanel>
       </Border>
       <Grid Grid.Row="1" Margin="3,14,4,8"><TextBlock Text="全部线索" FontWeight="SemiBold" FontSize="16"/><TextBlock Text="→ 横向     ↓ 纵向" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Caption}"/></Grid>
       <ScrollViewer x:Name="Scroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Clues"/></ScrollViewer>
@@ -52,11 +75,11 @@
   <Grid x:Name="ReviewPane" Visibility="Collapsed" Background="#f5f5f7">
    <Border Style="{StaticResource Card}" Width="478" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28">
     <StackPanel>
-     <Grid><TextBlock Text="错词本" FontWeight="Bold" FontSize="24"/><Button Content="返回字格" HorizontalAlignment="Right" Click="ReviewClose"/></Grid>
-     <TextBlock Text="检查时拼错的词、使用提示的词会自动收录。独立拼对后移出。" Margin="0,10,0,20" Style="{StaticResource Caption}"/>
+     <Grid><TextBlock x:Name="ReviewTitle" Text="错词本" FontWeight="Bold" FontSize="24"/><Button Content="返回字格" HorizontalAlignment="Right" Click="ReviewClose"/></Grid>
+     <TextBlock x:Name="ReviewInfo" Text="检查时拼错的词、使用提示的词会自动收录。独立拼对后移出。" Margin="0,10,0,20" Style="{StaticResource Caption}"/>
      <Border CornerRadius="14" Background="#ebf4ff" Padding="18">
       <StackPanel><TextBlock x:Name="ReviewMeta" FontSize="13" Foreground="#0066cc"/><TextBlock x:Name="ReviewClue" FontFamily="Segoe UI,Microsoft YaHei" FontSize="19" FontWeight="SemiBold" Margin="0,9,0,10"/>
-       <TextBlock x:Name="ReviewInput" FontFamily="Consolas,Microsoft YaHei" FontSize="21" Foreground="#0066cc"/>
+       <TextBlock x:Name="ReviewInput" TextWrapping="Wrap" FontFamily="Consolas,Microsoft YaHei" FontSize="21" Foreground="#0066cc"/>
       </StackPanel>
      </Border>
      <TextBlock x:Name="ReviewStatus" Margin="0,16,0,15" MinHeight="24" FontSize="14"/>

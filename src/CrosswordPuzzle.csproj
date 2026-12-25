@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWPF>true</UseWPF>
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><ApplicationIcon>assets/app.ico</ApplicationIcon>
-    <AssemblyName>CrosswordPuzzle</AssemblyName><Version>1.0.1</Version><Authors>GC</Authors><Product>纵横词格</Product>
+    <AssemblyName>CrosswordPuzzle</AssemblyName><Version>1.1.0</Version><Authors>GC</Authors><Product>纵横词格</Product>
   </PropertyGroup>
   <ItemGroup><Resource Include="assets/logo-1024.png" /><Page Remove="assets/logo-mark.xaml" /><EmbeddedResource Include="puzzles.txt" /></ItemGroup>
 </Project>

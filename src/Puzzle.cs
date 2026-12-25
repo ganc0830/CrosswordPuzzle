@@ -10,9 +10,23 @@ public record Word(int Number, bool Down, string Answer, string Clue, int[] Cell
 
 public sealed class Puzzle
 {
-    public const int Stride = 32;
-    public static readonly string[] Levels = ["初学者","大学四级","大学六级","雅思","托福"];
+    public const int Stride = 64;
     public static readonly Puzzle[] All = Load();
+    public const int PerLevel=1000;
+    public int Difficulty { get; private set; }
+    public int Legacy { get; private set; }
+    public static readonly int[] LegacyMap=All.Select((p,i)=>(p,i)).Where(t=>t.p.Legacy>=0)
+        .OrderBy(t=>t.p.Legacy).Select(t=>t.i).ToArray();
+    public static readonly Dictionary<string,int> Index=BuildIndex();
+    static Dictionary<string,int> BuildIndex()
+    {
+        var index=new Dictionary<string,int>();
+        for(int i=0;i<All.Length;i++)
+            foreach(var w in All[i].Words)index.TryAdd(w.Answer,i);
+        return index;
+    }
+    public static readonly string[] Levels = ["初学者","大学四级","大学六级","雅思","托福"];
+    
     public string Title { get; }
     public List<Word> Words { get; } = [];
     public SortedDictionary<int,char> Key { get; } = [];
@@ -27,7 +41,7 @@ public sealed class Puzzle
         List<Puzzle> data=[];
         while(reader.ReadLine() is string line)
         {
-            if(line.StartsWith('#')) { data.Add(new(line[1..])); continue; }
+            if(line.StartsWith('#')) { var head=line[1..].Split('|',3);data.Add(new(head[2]){Difficulty=int.Parse(head[0]),Legacy=int.Parse(head[1])}); continue; }
             if(string.IsNullOrWhiteSpace(line)) continue;
             var p=data[^1];
             var a=line.Split(' ',5);
@@ -72,15 +86,36 @@ public sealed class Notebook
         Review.Add(Review[0]);Review.RemoveAt(0);
     }
     public int Current { get; set; }
-    public Progress[] Boards { get; set; }=Puzzle.All.Select(_=>new Progress()).ToArray();
+    public Dictionary<int,Progress> Saved {get;set;}=[];
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Progress[] Boards {get;}=Puzzle.All.Select(_=>new Progress()).ToArray();
+    [System.Text.Json.Serialization.JsonIgnore]
     public int Completed => Boards.Count(b=>b.Earned);
+    public sealed record OldSave(int Current,Progress[] Boards,List<string> Review);
+    public static Notebook Migrate(OldSave old)
+    {
+        if(old.Boards.Length!=30)throw new InvalidDataException();
+        var b=new Notebook{Current=Puzzle.LegacyMap[old.Current],Review=old.Review??[]};
+        for(int j=0;j<30;j++)
+        {
+            var state=old.Boards[j];
+            state.Ink=state.Ink.ToDictionary(x=>x.Key/32*Puzzle.Stride+x.Key%32,x=>x.Value);
+            b.Saved[Puzzle.LegacyMap[j]]=state;
+            b.Boards[Puzzle.LegacyMap[j]]=state;
+        }
+        return b;
+    }
     public static Notebook Read(string path, out string error)
     {
         error="";
-        if(!File.Exists(path)) return new();
+        var legacy=Path.Combine(Path.GetDirectoryName(path)!,"progress.json");
+        bool upgrade=!File.Exists(path) && Path.GetFileName(path)=="progress-5000.json" && File.Exists(legacy);
+        if(!upgrade && !File.Exists(path)) return new();
         try
         {
-            var b=JsonSerializer.Deserialize<Notebook>(File.ReadAllText(path))!;
+            var b=upgrade?Migrate(JsonSerializer.Deserialize<OldSave>(File.ReadAllText(legacy))!)
+                :JsonSerializer.Deserialize<Notebook>(File.ReadAllText(path))!;
+            foreach(var pair in b.Saved)b.Boards[pair.Key]=pair.Value;
             if(b.Current<0 || b.Current>=Puzzle.All.Length || b.Boards.Length!=Puzzle.All.Length) throw new InvalidDataException();
             for(int i=0;i<b.Boards.Length;i++)
             {
@@ -88,11 +123,12 @@ public sealed class Notebook
                 if(s.Hints<0 || s.Best<0 || s.Offset<0 || s.Offset>=p.Words[s.WordIndex].Cells.Length ||
                    s.Ink.Any(kv=>!p.Key.ContainsKey(kv.Key) || kv.Value is <'A' or >'Z')) throw new InvalidDataException();
             }
-            b.Review=(b.Review??[]).Intersect(Puzzle.All.SelectMany(p=>p.Words).Select(w=>w.Answer)).ToList();
+            b.Review=(b.Review??[]).Where(Puzzle.Index.ContainsKey).Distinct().ToList();
             return b;
         }
         catch
         {
+            if(upgrade){error="旧版存档无法导入，原件已保留";return new();}
             try { File.Move(path,path+".backup-"+DateTime.UtcNow.Ticks); error="异常存档已备份，开始新进度"; }
             catch { error="无法备份旧存档，本次仅练习"; }
             return new();
@@ -101,6 +137,12 @@ public sealed class Notebook
     public void Save(string path)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        for(int i=0;i<Boards.Length;i++)
+        {
+            var b=Boards[i];
+            if(b.Earned || b.Ink.Count>0 || b.WordIndex!=0 || b.Offset!=0 || b.Hints>0)Saved[i]=b;
+            else Saved.Remove(i);
+        }
         File.WriteAllText(path+".tmp",JsonSerializer.Serialize(this));
         File.Move(path+".tmp",path,true);
     }

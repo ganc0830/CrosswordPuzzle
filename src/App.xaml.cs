@@ -28,7 +28,7 @@ public partial class App : Application
             using var signal=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\GC.CrosswordPuzzle.Open");
             signal.Set(); Shutdown(); return;
         }
-        var window=new MainWindow(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CrosswordPuzzle","progress.json"));
+        var window=new MainWindow(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CrosswordPuzzle","progress-5000.json"));
         var reopen=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\GC.CrosswordPuzzle.Open");
         var registration=ThreadPool.RegisterWaitForSingleObject(reopen,(_,_)=>Dispatcher.InvokeAsync(()=>{
             if(window.WindowState==WindowState.Minimized)window.WindowState=WindowState.Normal;
