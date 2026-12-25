@@ -7,3 +7,11 @@ publish/
 *.key
 *.lnk
 progress.json*
+*.p12
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.dpapi
+__pycache__/
+android/build/

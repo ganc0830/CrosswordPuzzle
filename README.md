@@ -1,12 +1,28 @@
 # 纵横词格 · Crossword Puzzle
 
-读英文线索，填英文单词。先解出最有把握的一条，再用交点推断另一条。Windows x64 离线游戏，5 档难度、5,000 个不同关卡、40,000 个答题位置、33,956 个不同的字母答案。
+读英文线索，填英文单词。先解出最有把握的一条，再用交点推断另一条。Android 和 Windows x64 均可离线游玩，5 档难度、5,000 个不同关卡、40,000 个答题位置、33,956 个不同的字母答案。
 
-[下载 Windows 版](https://github.com/ganc0830/CrosswordPuzzle/releases/download/v1.1.0/CrosswordPuzzle-1.1.0-Windows-x64.zip) · [版本与校验文件](https://github.com/ganc0830/CrosswordPuzzle/releases/tag/v1.1.0)
+[下载 Android APK](https://github.com/ganc0830/CrosswordPuzzle/releases/download/android-v1.1.0/CrosswordPuzzle-1.1.0-Android.apk) · [手机安装说明](https://github.com/ganc0830/CrosswordPuzzle/releases/tag/android-v1.1.0) · [下载 Windows 版](https://github.com/ganc0830/CrosswordPuzzle/releases/download/v1.1.0/CrosswordPuzzle-1.1.0-Windows-x64.zip) · [版本与校验文件](https://github.com/ganc0830/CrosswordPuzzle/releases/tag/v1.1.0)
 
 1.1.0 的全部线索、通关回顾和错词默写都使用英文。菜单和操作说明保留中文。已有进度可以继续使用。
 
-## 从早餐时间开始
+## Android 玩法图解
+
+Android 7.0 及以上可直接安装 APK，无需账号或联网。手机和电脑各自保存进度。点“关卡”可按难度、关号或完整英文单词选题。点“···”可练习字母或重练本关。
+
+| **选格填字** | **借助交点** | **检查错误** |
+|:---:|:---:|:---:|
+| ![初学者第一关早餐时间，纵向四个空格对应英文线索 A white drink from a cow](images/android-start.png) | ![纵向 MILK 与横向 CAKE 共用深蓝色的 K，横向线索是 A birthday treat with candles](images/android-cross.png) | ![交点误填 X 后，检查标出红格，提示已收录错词](images/android-error.png) |
+| 读英文线索，用内置键盘输入 MILK | 点交点换向，利用末尾 K 猜出 CAKE | 交点拼错时，两个相关单词都会进入错词本 |
+
+| **遮住答案默写** | **通关回顾** | **挑战长词** |
+|:---:|:---:|:---:|
+| ![错词本隐藏字格，显示英文线索、四个字母空位和提交按钮](images/android-recall.png) | ![早餐时间通关，下方列出八个单词，选中 RICE 可回顾英文释义](images/android-done.png) | ![第 5000 关放大后正在填写 37 个字母的短语，光标已到第 32 格](images/android-zoom.png) |
+| 根据释义独立拼写，答对后移出错词本 | 填对八个词后，点任一答案即可复习线索 | 在第 5,000 关放大字格，光标随输入向右移动 |
+
+点图片可查看大图。以上画面用安卓应用和演示进度在 Robolectric 原生绘图模式下渲染。双指缩放或点“放大”后拖动字格，长线索可上下滚动。横屏时字格与键盘并排。
+
+## Windows 玩法图解
 
 **1　选一条会做的线索。** 点击右侧线索或方格，深蓝格是输入位置，浅蓝格是当前单词。在键盘上输入英文字母。每关有八条线索，右侧的数字表示词长。
 
@@ -50,7 +66,7 @@
 
 只填 A–Z，省略空格和标点。多段答案的括号数字表示各段长度。Unscramble 表示把给出的字母重新排列。每题接受一个指定拼写，近义答案可结合长度、交点或提示排除。题目经过程序校验，部分词条含少见拼法或多义释义，未做逐条人工审订。遇到大字格时可以滚动或点击“看全图”。
 
-## 运行与操作
+## Windows 运行与操作
 
 完整解压 Windows 压缩包，保留同目录文件，双击 `CrosswordPuzzle.exe`。需要 [.NET 8 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/8.0)。签名信任状态取决于目标电脑。
 
@@ -59,6 +75,8 @@
 - 本机自动保存到 `%LOCALAPPDATA%\CrosswordPuzzle\progress-5000.json`。首次启动会读取同目录的旧版 progress.json，并单独保存新版进度。请先关闭旧版。游戏不需要账号或网络。
 
 ## 从源码构建
+
+Android 构建步骤和全题库测试见 [安卓开发说明](android/README.md)。两个客户端共用同一份题库。
 
 Windows x64 安装 .NET 8 SDK 或兼容的更新版本，使用 PowerShell 在仓库根目录运行以下命令。无需私有证书或第三方 NuGet 包。
 
