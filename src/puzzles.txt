@@ -1,0 +1,270 @@
+#早餐时间
+4 0 1 MILK 奶牛产出的白色饮品
+6 0 1 TEA 用茶叶泡的饮品
+3 1 0 RICE 米饭
+2 3 0 CAKE 生日时常插上蜡烛的甜点
+3 3 1 APPLE 红色或绿色的脆甜水果
+5 3 1 EGG 有壳、有蛋黄的早餐食物
+1 4 1 BREAD 切片后可以烤成吐司
+0 7 0 WATER 无色无味，口渴时喝
+#动物朋友
+2 0 1 HORSE 可以骑的马
+6 1 1 TIGER 有黑条纹的大猫
+2 2 0 RABBIT 长耳朵的小白兔
+0 3 1 SHEEP 能剪下羊毛的动物
+4 5 0 BIRD 长着羽毛和翅膀的动物
+4 5 1 BEAR 熊，冬天常在洞里睡觉
+7 5 1 DUCK 会嘎嘎叫的水鸟
+0 7 0 PANDA 爱吃竹子的黑白动物
+#我的教室
+5 0 1 PAPER 写字用的纸
+1 1 1 TEACHER 站在讲台上授课的人
+3 1 0 CLASS 一节课或一个班
+0 2 0 PEN 钢笔
+1 4 0 CHAIR 有靠背的椅子
+4 6 1 DESK 写作业用的书桌
+1 7 0 RULER 画直线用的尺子
+1 9 0 BOOK 一本有很多页的书
+#抬头看天
+0 0 0 STAR 夜空中闪烁的星星
+0 0 1 SKY 抬头看到的天空
+3 0 1 RAIN 从云中落下的水滴
+2 3 0 SNOW 冬天飘落的白色冰晶
+5 3 1 WIND 能吹动树叶的风
+3 5 1 MOON 绕地球运行的月亮
+1 6 0 CLOUD 白云
+1 8 0 SUN 白天发光发热的太阳
+#城市漫步
+5 0 0 BUS 按站停靠的公共汽车
+5 0 1 BIKE 自行车，常用短称
+7 0 1 STREET 两旁有建筑的街道
+3 1 1 TAXI 打表收费的出租车
+2 2 0 PARK 有草坪和步道的公园
+0 3 1 STORE 买东西的商店
+0 4 0 TRAIN 沿铁轨行驶的火车
+0 6 0 ROAD 供车辆行驶的路
+#动起来
+4 0 0 READ 阅读一本书
+7 0 1 DANCE 随音乐起舞
+5 2 0 SING 用嗓音唱歌
+5 2 1 SWIM 在水里游泳
+1 4 1 JUMP 双脚离地向上跳
+3 4 0 WRITE 用笔书写
+3 4 1 WALK 步行
+0 6 0 SMILE 微笑
+#校园一日
+3 0 0 CAMPUS 大学校园
+3 0 1 COURSE 一门课程
+0 3 0 LIBRARY 借阅书籍的图书馆
+0 3 1 LECTURE 面向听众的讲座
+2 5 0 DEGREE 学业完成后获得的学位
+4 5 1 GRADE 课程成绩或等级
+3 7 0 MAJOR 大学主修专业
+4 9 0 EXAM 期末考试，四个字母的短称
+#踏上旅途
+5 0 1 ARRIVE 到达目的地
+3 1 0 ABROAD 在国外，副词
+3 3 0 FLIGHT 一次航班
+8 3 1 TICKET 乘车或入场的票
+0 5 0 JOURNEY 从一地到另一地的旅程
+3 5 1 ROUTE 规划好的行进路线
+2 7 0 LUGGAGE 旅客携带的行李，不可数
+2 9 0 DELAY 使出发时间推迟
+#职场起步
+7 0 1 MANAGE 管理一个团队
+9 0 1 SKILL 经过练习掌握的技能
+6 1 0 TASK 需要完成的任务
+4 4 1 SALARY 按月领取的薪水
+1 5 1 STAFF 全体职员
+3 5 0 CAREER 长期从事的职业生涯
+4 7 0 APPLY 提出申请
+0 8 0 OFFER 主动提出给予，动词
+#健康习惯
+1 0 0 HEALTH 身体和心理的健康
+2 0 1 EXERCISE 为强身而锻炼
+2 2 0 ENERGY 精力或能量
+5 2 1 RELAX 让自己放松
+0 3 1 STRESS 精神压力
+7 4 1 DIET 日常饮食习惯
+4 5 0 HABIT 经常重复的习惯
+0 7 0 SLEEP 夜间睡眠
+#观点交流
+6 0 1 ARGUE 争论或辩论
+4 1 0 AGREE 表示赞同
+8 1 1 EXPLAIN 解释原因
+1 3 1 OPINION 个人看法或意见
+3 3 1 ADVICE 给别人提的建议，不可数
+5 4 0 REPLY 作出答复，动词
+5 4 1 REASON 做某事的理由
+0 7 0 DISCUSS 共同讨论
+#理性消费
+3 0 0 COST 生产或购买的成本
+5 0 1 SAVE 储蓄，存钱
+1 3 0 VALUE 事物的价值
+2 3 1 AFFORD 有能力支付
+7 3 1 INCOME 个人或家庭的收入
+4 5 0 PRICE 商品的标价
+5 5 1 RENT 按月交给房东的租金
+0 8 0 BUDGET 事先制订的开支预算
+#思辨方法
+7 0 1 INFER 根据线索推断
+9 0 1 BIAS 影响判断的偏见
+4 2 1 VALID 论证成立的，有效的
+4 3 0 ASSESS 评定质量或水平
+2 4 1 ASSUME 未经证实先假定
+0 5 0 JUSTIFY 证明某事合理
+8 5 1 LOGIC 推理所遵循的逻辑
+2 9 0 EVIDENCE 支持论断的证据
+#经济观察
+1 0 1 DEFICIT 支出超过收入的差额
+3 0 1 DEMAND 经济学中的需求
+8 0 1 INFLATION 物价持续普遍上涨
+0 1 0 REVENUE 税收或营业收入
+0 3 0 FINANCE 为项目提供资金，动词
+6 3 1 EXPORT 把商品销往国外
+4 6 0 PROFIT 扣除成本后的利润
+1 8 0 INVEST 投入资金以期获利
+#数字时代
+1 0 0 ACCESS 进入或使用的权限
+5 0 1 SECURE 安全且有防护的
+0 2 0 PRIVACY 个人隐私
+10 3 1 DIGITAL 以数字形式表示的
+1 4 1 NETWORK 互相连接的网络
+3 4 1 VIRTUAL 虚拟的，非实体的
+0 5 0 DEVICE 为特定用途设计的装置
+3 7 0 TRANSMIT 发送或传输信号
+#社会议题
+0 0 0 POLICY 政府或组织制定的政策
+0 0 1 POVERTY 贫困状态
+9 0 1 EQUALITY 权利或地位平等
+4 3 1 URBAN 城市的，与乡村相对
+7 3 1 JUSTICE 公平与正义
+0 4 0 REFORM 对制度进行改革
+2 7 0 MINORITY 少数群体
+1 9 0 WELFARE 社会福利
+#科研流程
+5 0 1 DATA 分析所依据的数据
+1 1 0 VARIABLE 实验中会变化的量
+9 2 1 VERIFY 核实结果是否属实
+0 3 1 METHOD 系统的研究方法
+2 3 1 PRECISE 精密而准确的
+4 3 0 SAMPLE 代表整体的一小部分样本
+4 3 1 SURVEY 通过问卷开展的调查
+0 5 0 THEORY 解释现象的理论
+#情绪与成长
+4 0 0 ANXIETY 对未来的焦虑
+4 0 1 ADAPT 适应新环境
+9 0 1 TENSION 关系紧张的状态
+7 2 1 CONFLICT 双方意见或利益的冲突
+1 4 0 EMOTION 喜怒哀乐等情绪
+2 4 1 MOTIVE 行动背后的动机
+0 6 0 MATURE 心智成熟的
+1 9 0 PERSIST 遇到困难仍然坚持
+#自然生态
+2 0 1 THRIVE 茁壮成长，繁荣
+9 0 1 ECOSYSTEM 生物与环境组成的系统
+6 1 0 SPECIES 生物分类中的物种
+7 1 1 PREDATOR 捕食其他动物的生物
+11 1 1 EXTINCTION 物种完全灭绝
+1 3 0 BIODIVERSITY 生物多样性
+3 6 0 HABITAT 生物自然栖息地
+0 10 0 CONSERVATION 对自然资源的保护
+#城市规划
+10 0 1 PEDESTRIAN 步行的行人
+13 1 1 CONGESTION 道路拥堵
+5 2 1 HOUSING 供人居住的住房总称
+8 2 1 SUBURB 市郊住宅区
+1 3 1 DENSITY 单位面积内的密度
+4 3 0 COMMUTE 往返住所和工作地
+3 4 1 TRANSIT 公共交通运输
+0 5 0 INFRASTRUCTURE 道路管网等基础设施
+#教育发展
+9 0 1 VOCATIONAL 与职业技能训练有关的
+4 1 0 TUITION 大学学费，按美式用法
+0 2 1 LITERACY 读写能力
+2 5 0 DISCIPLINE 一门学科或纪律
+0 7 0 ACADEMIC 学术研究方面的
+4 7 1 ENROL 注册入学，英式拼写
+2 9 0 CURRICULUM 学校设置的全部课程
+0 11 0 SCHOLARSHIP 因成绩优异获得的奖学金
+#气候挑战
+1 0 0 GLACIER 缓慢移动的巨大冰体
+6 0 1 EROSION 水或风对地表的侵蚀
+9 0 1 SUSTAINABLE 能够长期维持且不耗竭资源的
+0 1 1 RENEWABLE 能源可再生的
+0 2 0 EMISSION 气体的排放
+4 4 1 DROUGHT 长时期缺雨造成的干旱
+2 5 0 CARBON 化学符号为C的元素
+2 10 0 MITIGATE 减轻不良影响
+#描述图表
+1 0 1 GRADUAL 循序渐进的
+0 1 0 PROPORTION 部分占整体的比例
+10 2 1 FLUCTUATE 数值上下波动
+1 3 0 DECLINE 逐渐下降
+0 6 0 PLATEAU 增长停止后的平稳期
+3 6 1 TREND 长期变化的趋势
+8 7 1 PEAK 曲线最高点
+0 9 0 SIGNIFICANT 统计上显著的
+#文化传承
+0 0 1 IDENTITY 个人或群体的身份认同
+11 1 1 DIVERSITY 多样性，差异并存
+2 2 1 RITUAL 按惯例举行的仪式
+5 2 1 HERITAGE 代代相传的文化遗产
+7 2 1 CUSTOM 当地的习俗
+4 4 0 PRESERVE 使传统得以保存
+0 6 0 TRADITION 世代相传的惯例
+0 9 0 INDIGENOUS 某地原生或土著的
+#地质考察
+2 0 0 FOSSIL 古生物留存的化石
+5 0 1 STRATA 地层，层的拉丁式复数
+9 1 1 VOLCANIC 火山活动造成的
+7 2 1 MINERAL 天然形成的矿物
+3 3 1 SEDIMENT 沉降堆积的物质
+2 4 0 TECTONIC 与地壳构造运动有关的
+3 7 0 MAGMA 地下熔融的岩浆
+0 10 0 EARTHQUAKE 地壳震动引发的自然灾害
+#生物演化
+7 0 1 MUTATION 基因序列发生突变
+0 1 0 EVOLVE 随世代逐步演化
+2 1 1 OFFSPRING 生物繁殖的后代
+9 1 1 CAMOUFLAGE 借环境色掩蔽自己的伪装
+0 3 1 ANCESTOR 共同的祖先
+2 4 0 SELECTION 自然选择中的选择
+5 6 1 TRAIT 可遗传的性状
+0 9 0 ORGANISM 独立的生物个体
+#天文讲堂
+2 0 1 CONSTELLATION 夜空中划分的星座
+5 1 1 GRAVITY 物体互相吸引的引力
+4 2 0 ORBIT 天体绕行的轨道
+8 2 1 TELESCOPE 观测远方天体的望远镜
+11 4 1 RADIATION 以波或粒子形式传播的辐射
+2 5 0 ECLIPSE 日食或月食
+0 7 0 GALAXY 由众多恒星组成的星系
+5 10 0 ASTEROID 绕太阳运行的小行星
+#考古现场
+0 0 0 ARTIFACT 考古发现的人造器物，美式拼写
+6 0 1 CHRONOLOGY 按时间顺序排列的年表
+10 0 1 CIVILIZATION 有组织社会发展出的文明
+8 1 1 EXCAVATE 挖掘考古遗址
+1 3 1 SETTLEMENT 人类定居形成的聚落
+4 3 1 POTTERY 烧制的陶器总称
+3 8 0 FRAGMENT 器物破碎后的小片
+0 11 0 INSCRIPTION 刻在石碑上的铭文
+#认知科学
+7 0 1 HYPOTHESIS 有待实验检验的假说
+5 1 1 PERCEPTION 通过感官形成的知觉
+0 2 1 COGNITION 获取和处理知识的认知过程
+10 3 1 STIMULUS 引发反应的外界刺激，单数
+4 5 0 MECHANISM 现象背后的运作机制
+3 6 1 MEMORY 储存和提取信息的记忆能力
+2 8 0 EMPIRICAL 基于观察或实验的
+0 10 0 NEURON 传递神经冲动的细胞
+#海洋研究
+4 0 1 NUTRIENT 维持生长的营养物质
+7 0 1 PHOTOSYNTHESIS 利用光能合成有机物的过程
+1 3 0 CURRENT 有方向的海流
+1 3 1 CORAL 构成海底礁体的珊瑚
+9 5 1 PLANKTON 随水漂移的浮游生物
+0 6 0 SALINITY 水中溶解盐分的含量
+2 10 0 MARINE 与海洋有关的
+1 12 0 MIGRATION 动物季节性迁徙
